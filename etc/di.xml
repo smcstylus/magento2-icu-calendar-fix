@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_IcuCalendarFix – DI Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-icu-calendar-fix
+ *
+ * Global, so the admin and the storefront calendars are both covered.
+ * The plugin does nothing where Magento already falls back (2.4.8+).
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\View\Element\Html\Calendar">
+        <plugin name="smcstylus_icucalendarfix_ampm"
+                type="SMCstylus\IcuCalendarFix\Plugin\GuardAmPmMarkers"
+                sortOrder="10"/>
+    </type>
+</config>

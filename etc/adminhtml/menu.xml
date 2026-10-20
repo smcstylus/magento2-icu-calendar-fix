@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_IcuCalendarFix – Admin Menu Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-icu-calendar-fix
+ *
+ *  • ICU Calendar Fix (non-clickable section)
+ *      ├ Help (the manual)
+ *      └ About (what it fixes, and whether this store needs it)
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_IcuCalendarFix::section"
+             title="ICU Calendar Fix"
+             module="SMCstylus_IcuCalendarFix"
+             parent="SMCstylus_MainCore::root"
+             sortOrder="210"
+             resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_IcuCalendarFix::help"
+             title="Help"
+             module="SMCstylus_IcuCalendarFix"
+             parent="SMCstylus_IcuCalendarFix::section"
+             action="smcicucalendarfix/help/index"
+             sortOrder="211"
+             resource="SMCstylus_IcuCalendarFix::help"/>
+        <add id="SMCstylus_IcuCalendarFix::about"
+             title="About"
+             module="SMCstylus_IcuCalendarFix"
+             parent="SMCstylus_IcuCalendarFix::section"
+             action="smcicucalendarfix/about/index"
+             sortOrder="212"
+             resource="SMCstylus_IcuCalendarFix::about"/>
+    </menu>
+</config>

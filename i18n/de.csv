@@ -1,0 +1,46 @@
+On this store,In diesem Shop
+Guard active,Schutz aktiv
+"Magento reads the AM/PM markers without a fallback here, so the module keeps the calendar from being dropped.","Magento liest die AM/PM-Kennzeichnungen hier ohne Ausweichwert, daher verhindert das Modul, dass der Kalender wegfällt."
+Not needed,Nicht nötig
+"Magento already falls back when the AM/PM markers are missing (2.4.8 or later, or a local patch), so the module steps aside.","Magento hat bereits einen Ausweichwert, wenn die AM/PM-Kennzeichnungen fehlen (2.4.8 oder neuer, oder ein lokaler Patch), daher greift das Modul nicht ein."
+ICU version,ICU-Version
+intl extension not loaded,intl-Erweiterung nicht geladen
+What it does,Was es tut
+Calendar kept,Kalender bleibt erhalten
+"From ICU 72 most locales have no AM/PM markers; Magento 2.4.6 – 2.4.7 read them unguarded and dropped the calendar. The module lets it render and takes the abbreviated markers instead, as Magento 2.4.8 does.","Seit ICU 72 haben die meisten Sprachen keine AM/PM-Kennzeichnungen mehr; Magento 2.4.6 – 2.4.7 las sie ungeprüft und ließ den Kalender weg. Das Modul lässt ihn anzeigen und verwendet stattdessen die abgekürzten Kennzeichnungen, wie Magento 2.4.8."
+One warning only,Nur eine Warnung
+"Only that warning from Calendar.php, and only while the calendar renders. Every other error reaches Magento as before.",Nur diese Warnung aus Calendar.php und nur während der Kalender gerendert wird. Jeder andere Fehler erreicht Magento wie bisher.
+Steps aside,Hält sich heraus
+"Where Magento already has the fallback, the plugin passes the call straight through.","Wo Magento den Ausweichwert bereits hat, reicht das Plugin den Aufruf unverändert weiter."
+Install,Installation
+"Run setup:upgrade, then setup:di:compile in production mode. Nothing to configure.",Führen Sie setup:upgrade und im Produktionsmodus setup:di:compile aus. Nichts zu konfigurieren.
+Check,Prüfen
+Open the advanced search page in a non-English store view: the date fields get their calendar and var/log/exception.log stays free of Calendar.php errors.,Öffnen Sie die erweiterte Suche in einer nicht englischen Store-Ansicht: Die Datumsfelder erhalten ihren Kalender und var/log/exception.log bleibt frei von Calendar.php-Fehlern.
+After an upgrade to 2.4.8,Nach einem Upgrade auf 2.4.8
+The module steps aside on its own; you can keep it or remove it.,Das Modul hält sich von selbst heraus; Sie können es behalten oder entfernen.
+The problem,Das Problem
+"Magento builds the date picker settings in `Magento\Framework\View\Element\Html\Calendar`, from the locale data of the PHP intl extension (ICU). From ICU 72 most locales, Romanian, French, German and Italian among them, no longer carry the `AmPmMarkers` table. Magento 2.4.6 and 2.4.7 read it without a check, PHP raises a warning, Magento turns it into an exception and the calendar block is dropped.","Magento erstellt die Einstellungen der Datumsauswahl in `Magento\Framework\View\Element\Html\Calendar` aus den Sprachdaten der PHP-Erweiterung intl (ICU). Seit ICU 72 haben die meisten Sprachen, darunter Rumänisch, Französisch, Deutsch und Italienisch, keine Tabelle `AmPmMarkers` mehr. Magento 2.4.6 und 2.4.7 lesen sie ungeprüft, PHP gibt eine Warnung aus, Magento macht daraus eine Ausnahme und der Kalenderblock fällt weg."
+The date fields of the advanced search page get no calendar.,Die Datumsfelder der erweiterten Suche erhalten keinen Kalender.
+Products with a date custom option lose their date picker.,Produkte mit einer benutzerdefinierten Datumsoption verlieren ihre Datumsauswahl.
+"`var/log/exception.log` collects ""Trying to access array offset on null"" from `Calendar.php` line 114.","`var/log/exception.log` sammelt „Trying to access array offset on null“ aus `Calendar.php`, Zeile 114."
+"English locales keep working, which hides the problem on stores tested only in English.","Englische Sprachen funktionieren weiter, was das Problem in nur auf Englisch getesteten Shops verbirgt."
+How the fix works,Wie die Korrektur funktioniert
+"A plugin on `Calendar::toHtml()` installs an error handler for the length of the render. It ignores one warning only: reading an offset of null, raised from Magento's own `Calendar.php`. Every other error goes on to the handler that was there before, which is Magento's. When Magento then assigns the empty AM/PM words, the plugin fills them from the abbreviated markers (`AmPmMarkersAbbr`), so the block gets exactly what Magento 2.4.8 gives it: ""a.m.""/""p.m."" in Romanian, nothing where ICU has neither.","Ein Plugin auf `Calendar::toHtml()` installiert für die Dauer des Renderns einen Fehlerhandler. Es ignoriert nur eine Warnung: das Lesen eines Offsets von null, ausgelöst in Magentos eigenem `Calendar.php`. Jeder andere Fehler geht an den bisherigen Handler, den von Magento. Wenn Magento danach die leeren AM/PM-Wörter zuweist, füllt das Plugin sie mit den abgekürzten Kennzeichnungen (`AmPmMarkersAbbr`), sodass der Block genau das erhält, was Magento 2.4.8 ihm gibt: „a.m.“/„p.m.“ auf Rumänisch, nichts, wo ICU keines von beiden hat."
+"The class is not replaced and no Magento file is changed, so the fix survives composer updates and works next to other modules that extend the calendar.","Die Klasse wird nicht ersetzt und keine Magento-Datei geändert, daher übersteht die Korrektur Composer-Updates und funktioniert neben anderen Modulen, die den Kalender erweitern."
+When it does nothing,Wann es nichts tut
+"Before each render the plugin checks whether Magento still needs it. It passes the call straight through when the Calendar class already has the `assignAmPmWords()` method (Magento 2.4.8 and later), or when its source already reads `AmPmMarkersAbbr` (a local patch with the same fallback). The About page shows which case applies to this store.","Vor jedem Rendern prüft das Plugin, ob Magento es noch braucht. Es reicht den Aufruf unverändert weiter, wenn die Klasse Calendar bereits die Methode `assignAmPmWords()` hat (Magento 2.4.8 und neuer) oder ihr Quelltext bereits `AmPmMarkersAbbr` liest (ein lokaler Patch mit demselben Ausweichwert). Die Seite „Über“ zeigt, welcher Fall für diesen Shop gilt."
+Install and check,Installation und Prüfung
+"Then open `/catalogsearch/advanced/` in a Romanian, French, German or Italian store view. The page source contains the calendar settings (`closeText` in that language) and no new `Calendar.php` lines appear in `var/log/exception.log`.","Öffnen Sie dann `/catalogsearch/advanced/` in einer rumänischen, französischen, deutschen oder italienischen Store-Ansicht. Der Seitenquelltext enthält die Kalendereinstellungen (`closeText` in dieser Sprache) und in `var/log/exception.log` erscheinen keine neuen `Calendar.php`-Zeilen."
+Troubleshooting,Fehlerbehebung
+Symptom,Symptom
+Cause and fix,Ursache und Lösung
+The error is still logged after installing,Der Fehler wird nach der Installation weiterhin protokolliert
+In production mode the plugin list is compiled: run setup:di:compile and flush the cache.,Im Produktionsmodus ist die Plugin-Liste kompiliert: Führen Sie setup:di:compile aus und leeren Sie den Cache.
+"About says ""Not needed"" but the error is logged","Die Seite „Über“ zeigt „Nicht nötig“, aber der Fehler wird protokolliert"
+Another file raises it. Read the file and line in the log: the module covers Calendar.php only.,Eine andere Datei löst ihn aus. Lesen Sie Datei und Zeile im Log: Das Modul deckt nur Calendar.php ab.
+SMCstylus ICU Calendar Fix - About,SMCstylus ICU Calendar Fix - Über
+SMCstylus ICU Calendar Fix - Help,SMCstylus ICU Calendar Fix - Hilfe
+ICU Calendar Fix,ICU Calendar Fix
+Help,Hilfe
+About,Über
+About Page,Seite „Über“
