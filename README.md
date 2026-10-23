@@ -9,9 +9,10 @@
 
 **Keeps Magento's calendar working on 2.4.6 – 2.4.7 with ICU 72 or newer, in every language.**
 
-[![Magento](https://img.shields.io/badge/Magento-2.4.6%20–%202.4.7-EE672F?logo=magento&logoColor=white)](#requirements)
+[![Magento](https://img.shields.io/badge/Magento-2.4.6%20–%202.4.6--p15-EE672F?logo=magento&logoColor=white)](#requirements)
 [![PHP](https://img.shields.io/badge/PHP-8.1%20–%208.5-777BB4?logo=php&logoColor=white)](#requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
+![Languages](https://img.shields.io/badge/i18n-en%20·%20ro%20·%20fr%20·%20de%20·%20it-0a7bbb)
 
 [Why](#why) · [What it does](#what-it-does) · [Requirements](#requirements) · [Install](#install) · [Documentation](https://github.com/smcstylus/magento2-icu-calendar-fix#readme)
 
