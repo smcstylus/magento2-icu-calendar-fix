@@ -125,10 +125,12 @@ calendar settings (`closeText` in that language) and `var/log/exception.log` get
 
 ## Links
 
-- [Repository](https://github.com/smcstylus/magento2-icu-calendar-fix)
-- [Documentation](https://github.com/smcstylus/magento2-icu-calendar-fix#readme)
-- [Changelog](https://github.com/smcstylus/magento2-icu-calendar-fix/blob/main/CHANGELOG.md)
+- Repository: <https://github.com/smcstylus/magento2-icu-calendar-fix>
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Issues: <https://github.com/smcstylus/magento2-icu-calendar-fix/issues>
 
 ## License
 
-[MIT](LICENSE) © Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
+MIT. See [LICENSE](LICENSE).
+
+© Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
