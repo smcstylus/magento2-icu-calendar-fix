@@ -119,6 +119,8 @@ bin/magento setup:di:compile   # production mode
 bin/magento cache:flush
 ```
 
+**Update:** `composer update smcstylus/module-icu-calendar-fix`, then `bin/magento setup:upgrade`, `setup:di:compile` (production mode) and `cache:flush`.
+
 Check: open `/catalogsearch/advanced/` in a non-English store view. The page source has the
 calendar settings (`closeText` in that language) and `var/log/exception.log` gets no new
 `Calendar.php` lines.
